@@ -1,0 +1,42 @@
+
+<li>
+    <div class="view flex items-center justify-between p-4 bg-gray-50 rounded-xl border border-gray-100 group transition-all hover:shadow-md">
+       @if(!isEditing()){
+        <div class="flex items-center flex-1">
+            <input 
+                (change)="toggleTodo()"
+                [checked]="todo().done"
+                class="toggle w-6 h-6 rounded-full cursor-pointer accent-yellow-500" 
+                type="checkbox">
+            <label 
+                (dblclick)="startEdit()"
+                
+                [class.line-through]="todo().done"
+                [class.text-gray-400]="todo().done"
+                class="ml-4 text-lg font-medium">
+                {{ todo().description }}
+            </label>
+        </div>
+        <button 
+            (click)="deleteTodo()"
+            class="destroy opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-600 transition-opacity">
+            Eliminar
+        </button>
+        } @else {
+            <div class="flex items-center flex-1">
+            <input 
+                (keyup.enter)="saveEdit()"
+                [(ngModel)]="textEdit"
+                class="toggle h-8 mr-2 w-full rounded-sm p-2 cursor-pointer border-2 border-amber-200 accent-yellow-500"
+                placeholder="textEdit" 
+                (blur)="saveEdit()"
+                type="text">
+            </div>
+            <button 
+                (click)="cancelEdit()"
+                class="destroy opacity-0 group-hover:opacity-100 text-red-400 hover:text-red-600 transition-opacity">
+                Cancelar
+            </button>
+        }
+    </div>
+</li>

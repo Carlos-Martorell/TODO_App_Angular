@@ -1,0 +1,9 @@
+<section class="main p-4">
+    <ul class="todo-list space-y-2">
+        @for(todo2 of filteredTodos(); track todo2.id){
+            <app-todo-item [todo]="todo2"></app-todo-item>
+        }@empty{
+             <p class="text-center text-gray-400 py-8">No hay tareas</p>
+        }
+    </ul>
+</section>

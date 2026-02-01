@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { TodoPage } from './todo/components';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [ TodoPage],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

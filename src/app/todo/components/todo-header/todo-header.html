@@ -1,0 +1,11 @@
+<header class="bg-emerald-800 p-8 text-white">
+    <h1 class="text-4xl font-black tracking-tight mb-4">Tareas</h1>
+    <input 
+        [value]="formModel().description"
+        (input)="formModel.set({description: txt.value})"
+        (keyup.enter)="addTodo()"
+        class="w-full bg-white/10 border border-white/20 rounded-lg px-4 py-3 text-white placeholder:text-emerald-500 outline-none focus:bg-white focus:text-gray-900 transition-all shadow-inner" 
+        placeholder="¿Qué necesitas incluir?" 
+        #txt
+        autofocus>
+</header>
